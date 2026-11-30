@@ -1,0 +1,88 @@
+/* FlexEdu — amélioration de la présentation des visuels temporaires */
+.hero-art {
+  isolation: isolate;
+}
+.photo-frame {
+  background: linear-gradient(145deg, #dfe6fb, #c9d5f4);
+  box-shadow: 0 28px 70px #1d2d5426;
+}
+.photo-frame img {
+  display: block;
+  object-position: center 42%;
+  transform: scale(1.015);
+}
+.photo-frame::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  border: 1px solid #ffffff55;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.card-image {
+  height: auto;
+  aspect-ratio: 16 / 10;
+  background: linear-gradient(135deg, #e8edff, #d9e4f7);
+}
+.card-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: saturate(.92) contrast(1.02);
+}
+.card-image::after {
+  content: "";
+  position: absolute;
+  inset: 35% 0 0;
+  z-index: 1;
+  background: linear-gradient(180deg, transparent, #101d3a22);
+  pointer-events: none;
+}
+.card-image > span,
+.card-image > i {
+  z-index: 2;
+}
+.course-card {
+  display: flex;
+  flex-direction: column;
+}
+.card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+.card-body > p {
+  flex: 1;
+}
+.card-foot {
+  margin-top: 16px;
+}
+.enroll-box > img,
+.work-list img {
+  display: block;
+  background: linear-gradient(135deg, #e8edff, #d9e4f7);
+}
+.enroll-box > img {
+  object-position: center 42%;
+}
+.work-list img {
+  border-radius: 9px;
+}
+@media (max-width: 680px) {
+  .card-image {
+    aspect-ratio: 16 / 10;
+    height: auto;
+  }
+  .photo-frame img {
+    object-position: center;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .photo-frame img,
+  .card-image img {
+    transition: none;
+  }
+}
